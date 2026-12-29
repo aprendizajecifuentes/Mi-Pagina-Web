@@ -1,0 +1,141 @@
+/* ==========================================================================
+   ANIMACIONES SUAVES Y REVELADO AL HACER SCROLL
+   ========================================================================== */
+
+/* Estado inicial para elementos con revelado al scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Retrasos escalonados */
+.delay-1 { transition-delay: 0.08s; }
+.delay-2 { transition-delay: 0.16s; }
+.delay-3 { transition-delay: 0.24s; }
+.delay-4 { transition-delay: 0.32s; }
+
+/* Flotación sutil para la tarjeta principal del Hero */
+.floating-card {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.floating-badge--top {
+  animation: floatSlow 5.5s ease-in-out infinite 0.6s;
+}
+
+.floating-badge--bottom {
+  animation: floatSlow 6s ease-in-out infinite 1.2s;
+}
+
+/* Pulso suave en indicador de disponibilidad */
+.status-dot {
+  animation: softPulse 2.4s ease-in-out infinite;
+}
+
+/* Movimiento del indicador de scroll */
+.scroll-cue__wheel {
+  animation: scrollWheel 1.9s ease-in-out infinite;
+}
+
+/* Entrada suave al filtrar proyectos */
+.project-card.is-entering {
+  animation: cardEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Animación del modal al abrirse */
+.project-modal[open] .modal-card {
+  animation: modalEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(52, 211, 153, 0.05);
+  }
+}
+
+@keyframes scrollWheel {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 0;
+    transform: translateY(11px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Respeta la preferencia del sistema de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .floating-card,
+  .floating-badge--top,
+  .floating-badge--bottom,
+  .status-dot,
+  .scroll-cue__wheel,
+  .project-card.is-entering,
+  .project-modal[open] .modal-card {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

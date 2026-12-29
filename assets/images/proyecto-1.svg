@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#172038" />
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.65" />
+    </linearGradient>
+    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg1)" />
+  <circle cx="560" cy="40" r="140" fill="#6366f1" fill-opacity="0.18" />
+  <circle cx="80" cy="360" r="130" fill="#22d3ee" fill-opacity="0.12" />
+
+  <!-- App Window -->
+  <rect x="44" y="34" width="552" height="332" rx="18" fill="#0b101d" stroke="#ffffff" stroke-opacity="0.12" />
+  <!-- Top Bar -->
+  <rect x="44" y="34" width="552" height="40" rx="18" fill="#111829" />
+  <circle cx="68" cy="54" r="5" fill="#fb7185" />
+  <circle cx="86" cy="54" r="5" fill="#fbbf24" />
+  <circle cx="104" cy="54" r="5" fill="#34d399" />
+  <rect x="230" y="47" width="180" height="14" rx="7" fill="#1e293b" />
+
+  <!-- Sidebar -->
+  <rect x="64" y="96" width="108" height="248" rx="12" fill="#111829" />
+  <rect x="80" y="116" width="76" height="12" rx="6" fill="#6366f1" fill-opacity="0.85" />
+  <rect x="80" y="144" width="60" height="9" rx="4.5" fill="#334155" />
+  <rect x="80" y="166" width="72" height="9" rx="4.5" fill="#334155" />
+  <rect x="80" y="188" width="52" height="9" rx="4.5" fill="#334155" />
+  <rect x="80" y="210" width="66" height="9" rx="4.5" fill="#334155" />
+
+  <!-- KPI Cards -->
+  <rect x="190" y="96" width="122" height="72" rx="12" fill="#131c31" stroke="#ffffff" stroke-opacity="0.08" />
+  <rect x="206" y="112" width="52" height="7" rx="3.5" fill="#64748b" />
+  <text x="206" y="146" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="22" font-weight="700">48.2k</text>
+  <rect x="268" y="135" width="30" height="14" rx="7" fill="#34d399" fill-opacity="0.2" />
+
+  <rect x="326" y="96" width="122" height="72" rx="12" fill="#131c31" stroke="#ffffff" stroke-opacity="0.08" />
+  <rect x="342" y="112" width="60" height="7" rx="3.5" fill="#64748b" />
+  <text x="342" y="146" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="22" font-weight="700">+24%</text>
+  <rect x="408" y="135" width="26" height="14" rx="7" fill="#38bdf8" fill-opacity="0.2" />
+
+  <rect x="462" y="96" width="114" height="72" rx="12" fill="#131c31" stroke="#ffffff" stroke-opacity="0.08" />
+  <rect x="478" y="112" width="46" height="7" rx="3.5" fill="#64748b" />
+  <text x="478" y="146" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="22" font-weight="700">99.4</text>
+
+  <!-- Main Chart Card -->
+  <rect x="190" y="184" width="250" height="160" rx="12" fill="#131c31" stroke="#ffffff" stroke-opacity="0.08" />
+  <path d="M208 314L244 282L280 294L318 248L356 260L392 224L422 234V326H208V314Z" fill="url(#areaGrad)" />
+  <path d="M208 314L244 282L280 294L318 248L356 260L392 224L422 234" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="318" cy="248" r="5" fill="#22d3ee" stroke="#0b101d" stroke-width="2" />
+  <circle cx="392" cy="224" r="5" fill="#818cf8" stroke="#0b101d" stroke-width="2" />
+
+  <!-- Bar Chart Card -->
+  <rect x="454" y="184" width="122" height="160" rx="12" fill="#131c31" stroke="#ffffff" stroke-opacity="0.08" />
+  <rect x="474" y="274" width="14" height="50" rx="5" fill="url(#barGrad)" />
+  <rect x="496" y="246" width="14" height="78" rx="5" fill="url(#barGrad)" />
+  <rect x="518" y="262" width="14" height="62" rx="5" fill="url(#barGrad)" />
+  <rect x="540" y="220" width="14" height="104" rx="5" fill="url(#barGrad)" />
+</svg>

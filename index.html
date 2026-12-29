@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portafolio web moderno de Alex Morales — Desarrollador Frontend y Diseñador UI enfocado en experiencias rápidas, accesibles y escalables."
+  />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>Alex Morales — Desarrollador Web &amp; Diseño UI</title>
+
+  <!-- Icono de pestaña (SVG ligero y nítido) -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Tipografías modernas desde Google Fonts (con fallback del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+
+  <!-- Evita parpadeo de tema claro/oscuro antes de pintar -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Enlace de accesibilidad -->
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Barra sutil de progreso de lectura -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Fondo ambiental decorativo -->
+  <div class="bg-decoration" aria-hidden="true">
+    <div class="bg-orb bg-orb--primary"></div>
+    <div class="bg-orb bg-orb--secondary"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- =========================================================
+       MENÚ DE NAVEGACIÓN
+       Personaliza el nombre de marca y los enlaces aquí
+  ========================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">AM</span>
+        <span class="brand-name">Alex Morales</span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#inicio">Inicio</a></li>
+          <li><a class="nav-link" href="#sobre-mi">Sobre mí</a></li>
+          <li><a class="nav-link" href="#proyectos">Proyectos</a></li>
+          <li><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Cambiar entre modo claro y oscuro"
+          title="Cambiar tema"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          class="icon-btn menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="siteNav"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- =========================================================
+         SECCIÓN INICIO (HERO)
+    ========================================================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            Disponible para proyectos y colaboraciones
+          </div>
+
+          <h1 class="hero-title reveal delay-1" id="hero-title">
+            Diseño y desarrollo
+            <span class="text-gradient">experiencias digitales</span>
+            modernas y rápidas.
+          </h1>
+
+          <p class="hero-subtitle reveal delay-2">
+            Soy <strong>Alex Morales</strong>, desarrollador web especializado en
+            interfaces limpias, código semántico y animaciones fluidas que convierten
+            ideas en productos memorables.
+          </p>
+
+          <div class="hero-actions reveal delay-3">
+            <a class="btn btn-primary" href="#proyectos">
+              Ver proyectos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#contacto">Contáctame</a>
+          </div>
+
+          <div class="hero-meta reveal delay-4">
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              HTML5 · CSS3 · JavaScript
+            </span>
+            <span class="meta-separator" aria-hidden="true">•</span>
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Remoto · Español &amp; Inglés
+            </span>
+          </div>
+        </div>
+
+        <!-- Tarjeta visual moderna tipo editor de código -->
+        <div class="hero-visual reveal delay-2" aria-hidden="true">
+          <div class="code-card floating-card">
+            <div class="code-card__header">
+              <div class="window-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="code-card__file">perfil.js</span>
+            </div>
+            <pre class="code-card__body"><code><span class="tok-kw">const</span> <span class="tok-id">desarrollador</span> = {
+  <span class="tok-prop">nombre</span>: <span class="tok-str">"Alex Morales"</span>,
+  <span class="tok-prop">enfoque</span>: <span class="tok-str">"Frontend &amp; UI"</span>,
+  <span class="tok-prop">stack</span>: [
+    <span class="tok-str">"HTML5"</span>,
+    <span class="tok-str">"CSS3"</span>,
+    <span class="tok-str">"JavaScript"</span>
+  ],
+  <span class="tok-prop">disponible</span>: <span class="tok-bool">true</span>,
+  <span class="tok-fn">construir</span>() {
+    <span class="tok-kw">return</span> <span class="tok-str">"Web rápida y limpia"</span>;
+  }
+};</code></pre>
+            <div class="code-card__footer">
+              <span class="chip chip--accent">⚡ 100% Estático</span>
+              <span class="chip">📱 Responsive</span>
+            </div>
+          </div>
+
+          <div class="floating-badge floating-badge--top">
+            <span class="floating-badge__value">99</span>
+            <span class="floating-badge__label">Rendimiento</span>
+          </div>
+
+          <div class="floating-badge floating-badge--bottom">
+            <span class="floating-badge__icon">✓</span>
+            <div>
+              <span class="floating-badge__value">GitHub Pages</span>
+              <span class="floating-badge__label">Listo para publicar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#sobre-mi" aria-label="Desplazarse a la sección Sobre mí">
+        <span class="scroll-cue__mouse">
+          <span class="scroll-cue__wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN SOBRE MÍ
+    ========================================================== -->
+    <section class="section" id="sobre-mi" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / Sobre mí</span>
+          <h2 class="section-title" id="about-title">
+            Código claro, estética cuidada y foco en el usuario.
+          </h2>
+          <p class="section-description">
+            Me apasiona transformar problemas complejos en interfaces intuitivas,
+            accesibles y agradables de usar en cualquier pantalla.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <div class="profile-frame">
+              <img
+                src="assets/images/perfil.svg"
+                alt="Ilustración de perfil de Alex Morales"
+                width="480"
+                height="520"
+                loading="lazy"
+              />
+              <div class="profile-tag">
+                <span class="profile-tag__dot" aria-hidden="true"></span>
+                Construyendo interfaces web
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <div class="about-text reveal delay-1">
+              <p>
+                Soy un desarrollador web enfocado en crear sitios y aplicaciones
+                con estándares modernos: <strong>HTML5 semántico</strong>,
+                <strong>CSS3 escalable</strong> y <strong>JavaScript limpio</strong>,
+                sin añadir complejidad innecesaria.
+              </p>
+              <p>
+                Cuido cada detalle visual —desde la jerarquía tipográfica y el
+                contraste de color hasta el rendimiento de carga y las
+                microinteracciones— para que cada proyecto se sienta sólido y
+                profesional.
+              </p>
+            </div>
+
+            <!-- Estadísticas rápidas -->
+            <div class="stats-grid reveal delay-2">
+              <article class="stat-card">
+                <span class="stat-number" data-count="3" data-suffix="+">0</span>
+                <span class="stat-label">Años creando sitios web</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-number" data-count="24" data-suffix="+">0</span>
+                <span class="stat-label">Proyectos completados</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-number" data-count="100" data-suffix="%">0</span>
+                <span class="stat-label">Diseño adaptable</span>
+              </article>
+            </div>
+
+            <!-- Habilidades organizadas por área -->
+            <div class="skills-panel reveal delay-3">
+              <div class="skill-group">
+                <h3 class="skill-group__title">Frontend</h3>
+                <div class="tag-list">
+                  <span class="tag">HTML5</span>
+                  <span class="tag">CSS3 / Grid / Flex</span>
+                  <span class="tag">JavaScript (ES6+)</span>
+                  <span class="tag">Accesibilidad Web</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <h3 class="skill-group__title">Diseño &amp; UI</h3>
+                <div class="tag-list">
+                  <span class="tag">Diseño Responsive</span>
+                  <span class="tag">Sistemas de Diseño</span>
+                  <span class="tag">Animaciones CSS</span>
+                  <span class="tag">Figma</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <h3 class="skill-group__title">Herramientas</h3>
+                <div class="tag-list">
+                  <span class="tag">Git &amp; GitHub</span>
+                  <span class="tag">GitHub Pages</span>
+                  <span class="tag">Optimización Web</span>
+                  <span class="tag">SEO Técnico</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN PROYECTOS
+         Personaliza las tarjetas aquí y sus detalles en js/main.js
+    ========================================================== -->
+    <section class="section section--alt" id="proyectos" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="section-eyebrow">02 / Proyectos</span>
+            <h2 class="section-title" id="projects-title">Trabajo seleccionado</h2>
+            <p class="section-description">
+              Una muestra de proyectos recientes diseñados y desarrollados con
+              enfoque en claridad, velocidad y experiencia de usuario.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por categoría">
+            <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="todos">
+              Todos
+            </button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web-app">
+              Web Apps
+            </button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="interfaz">
+              Interfaces
+            </button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="ecommerce">
+              E-commerce
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Proyecto 1 -->
+          <article class="project-card reveal" data-category="web-app">
+            <div class="project-card__media">
+              <img
+                src="assets/images/proyecto-1.svg"
+                alt="Vista previa del panel de analítica Pulso Metrics"
+                width="640"
+                height="400"
+                loading="lazy"
+              />
+              <span class="project-badge">Web App</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-title">Pulso Metrics</h3>
+              <p class="project-desc">
+                Panel de control interactivo para visualizar métricas clave,
+                tendencias mensuales y rendimiento de equipos en tiempo real.
+              </p>
+              <div class="tag-list">
+                <span class="tag tag--sm">HTML5</span>
+                <span class="tag tag--sm">CSS Grid</span>
+                <span class="tag tag--sm">JavaScript</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="link-btn" type="button" data-project-id="pulso-metrics">
+                  Ver detalles
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6"></path>
+                  </svg>
+                </button>
+                <a class="icon-link" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Pulso Metrics en GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 2 -->
+          <article class="project-card reveal delay-1" data-category="ecommerce">
+            <div class="project-card__media">
+              <img
+                src="assets/images/proyecto-2.svg"
+                alt="Vista previa de la tienda minimalista Casa Norde"
+                width="640"
+                height="400"
+                loading="lazy"
+              />
+              <span class="project-badge">E-commerce</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-title">Casa Norde</h3>
+              <p class="project-desc">
+                Tienda minimalista de mobiliario y objetos de diseño con filtros
+                por categoría, vista rápida y carrito lateral ligero.
+              </p>
+              <div class="tag-list">
+                <span class="tag tag--sm">Diseño UI</span>
+                <span class="tag tag--sm">CSS3</span>
+                <span class="tag tag--sm">LocalStorage</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="link-btn" type="button" data-project-id="casa-norde">
+                  Ver detalles
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6"></path>
+                  </svg>
+                </button>
+                <a class="icon-link" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Casa Norde en GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 3 -->
+          <article class="project-card reveal" data-category="web-app">
+            <div class="project-card__media">
+              <img
+                src="assets/images/proyecto-3.svg"
+                alt="Vista previa del gestor de tareas Flujo Diario"
+                width="640"
+                height="400"
+                loading="lazy"
+              />
+              <span class="project-badge">Web App</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-title">Flujo Diario</h3>
+              <p class="project-desc">
+                Aplicación tipo tablero Kanban para organizar tareas, prioridades
+                y fechas límite con transiciones suaves y guardado automático.
+              </p>
+              <div class="tag-list">
+                <span class="tag tag--sm">JavaScript</span>
+                <span class="tag tag--sm">Drag &amp; Drop</span>
+                <span class="tag tag--sm">Responsive</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="link-btn" type="button" data-project-id="flujo-diario">
+                  Ver detalles
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6"></path>
+                  </svg>
+                </button>
+                <a class="icon-link" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Flujo Diario en GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 4 -->
+          <article class="project-card reveal delay-1" data-category="interfaz">
+            <div class="project-card__media">
+              <img
+                src="assets/images/proyecto-4.svg"
+                alt="Vista previa de la interfaz editorial Brisa Clima"
+                width="640"
+                height="400"
+                loading="lazy"
+              />
+              <span class="project-badge">Interfaz</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-title">Brisa Clima</h3>
+              <p class="project-desc">
+                Interfaz meteorológica limpia con pronóstico por horas, tarjetas
+                adaptativas y modo claro/oscuro inspirado en sistemas nativos.
+              </p>
+              <div class="tag-list">
+                <span class="tag tag--sm">UI System</span>
+                <span class="tag tag--sm">Animaciones</span>
+                <span class="tag tag--sm">SVG</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="link-btn" type="button" data-project-id="brisa-clima">
+                  Ver detalles
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6"></path>
+                  </svg>
+                </button>
+                <a class="icon-link" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Brisa Clima en GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN CONTACTO
+    ========================================================== -->
+    <section class="section" id="contacto" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <span class="section-eyebrow">03 / Contacto</span>
+            <h2 class="section-title" id="contact-title">
+              ¿Tienes una idea o proyecto? Hablemos.
+            </h2>
+            <p class="section-description">
+              Estoy abierto a colaboraciones, proyectos freelance y
+              oportunidades para crear productos web de alta calidad. Respondo
+              habitualmente en menos de 24 horas.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-card">
+                <div class="contact-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div class="contact-card__body">
+                  <span class="contact-card__label">Correo electrónico</span>
+                  <a class="contact-card__value" href="mailto:hola@tu-dominio.com" id="contactEmail">
+                    hola@tu-dominio.com
+                  </a>
+                </div>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  id="copyEmailBtn"
+                  aria-label="Copiar correo electrónico"
+                >
+                  Copiar
+                </button>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="contact-card__body">
+                  <span class="contact-card__label">Ubicación</span>
+                  <span class="contact-card__value">Trabajo remoto · LATAM</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links" aria-label="Redes sociales">
+              <a class="social-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path>
+                </svg>
+              </a>
+              <a class="social-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                </svg>
+              </a>
+              <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-wrapper reveal delay-1">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Nombre</label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    placeholder="Tu nombre"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="field-error" id="nameError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Correo electrónico</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="nombre@correo.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="field-error" id="emailError" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Asunto</label>
+                <input
+                  id="subject"
+                  name="subject"
+                  type="text"
+                  placeholder="Ej. Desarrollo de sitio web"
+                  required
+                />
+                <span class="field-error" id="subjectError" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Mensaje</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Cuéntame sobre tu proyecto, objetivos y tiempos estimados..."
+                  required
+                ></textarea>
+                <span class="field-error" id="messageError" role="alert"></span>
+              </div>
+
+              <button class="btn btn-primary btn-full" type="submit" id="submitBtn">
+                Enviar mensaje
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+
+              <p class="form-note">
+                Formulario validado en el cliente (compatible con GitHub Pages).
+                Para recibir mensajes reales puedes conectarlo a Formspree o usar
+                <a href="mailto:hola@tu-dominio.com">correo directo</a>.
+              </p>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PIE DE PÁGINA
+  ========================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark--sm" aria-hidden="true">AM</span>
+        <p>&copy; <span id="currentYear">2026</span> Alex Morales. Hecho con HTML, CSS y JavaScript.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Botón flotante volver arriba -->
+  <button
+    class="back-to-top"
+    id="backToTop"
+    type="button"
+    aria-label="Volver al inicio"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Modal de detalle de proyecto -->
+  <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" id="modalClose" aria-label="Cerrar ventana">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div class="modal-media">
+        <img id="modalImage" src="" alt="" width="640" height="400" />
+      </div>
+
+      <div class="modal-body">
+        <span class="section-eyebrow" id="modalCategory"></span>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-description" id="modalDescription"></p>
+
+        <h4 class="modal-subtitle">Características principales</h4>
+        <ul class="modal-features" id="modalFeatures"></ul>
+
+        <div class="tag-list" id="modalTags"></div>
+
+        <div class="modal-actions">
+          <a class="btn btn-primary" id="modalDemoLink" href="#" target="_blank" rel="noopener noreferrer">
+            Ver demo
+          </a>
+          <a class="btn btn-secondary" id="modalCodeLink" href="#" target="_blank" rel="noopener noreferrer">
+            Ver código
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Notificación toast reutilizable -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- JavaScript principal -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
