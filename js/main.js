@@ -1,75 +1,71 @@
 /* ==========================================================================
-   CONFIGURACIÓN DE DATOS DE PROYECTOS
-   Edita este objeto para personalizar la información del modal de detalles.
+   CONFIGURACIÓN DE DATOS DE EXPERIENCIA LABORAL
+   Información basada exclusivamente en la hoja de vida.
    ========================================================================== */
 const PROJECTS_DATA = {
-  'pulso-metrics': {
-    category: 'Web App',
-    title: 'Pulso Metrics',
+  freelance: {
+    category: 'Julio 2025 – Actualidad',
+    title: 'Trabajador Independiente / Freelance',
     image: 'assets/images/proyecto-1.svg',
-    imageAlt: 'Vista previa del panel de analítica Pulso Metrics',
+    imageAlt: 'Vista representativa de la experiencia como Trabajador Independiente / Freelance',
     description:
-      'Panel de control enfocado en legibilidad y toma de decisiones rápidas. Presenta indicadores clave, gráficos de evolución y alertas de rendimiento en una cuadrícula adaptable.',
+      'Actividades independientes en desarrollo web, operación de corte láser y acompañamiento académico.',
     features: [
-      'Diseño modular con CSS Grid adaptable desde móvil hasta escritorio',
-      'Indicadores KPI con jerarquía visual clara y contraste optimizado',
-      'Navegación fluida entre vistas y soporte para modo claro y oscuro',
-      'Cero dependencias externas pesadas para una carga instantánea',
+      'Desarrollo de páginas web (Serviprogir S.A.S.)',
+      'Operación de mesa de corte láser (Acrílicos del Llano)',
+      'Tutor vocacional',
     ],
-    tags: ['HTML5', 'CSS Grid', 'JavaScript', 'SVG'],
-    demoUrl: '#proyectos',
-    codeUrl: 'https://github.com',
+    tags: ['Desarrollo Web', 'Corte Láser', 'Tutoría'],
+    demoUrl: 'https://www.linkedin.com/in/cifuentesramirez',
+    codeUrl: 'mailto:trabajo.juancifuentes@gmail.com',
   },
-  'casa-norde': {
-    category: 'E-commerce',
-    title: 'Casa Norde',
+  ingennova: {
+    category: 'Octubre 2024 – Marzo 2025',
+    title: 'Ingeniero Mecatrónico Junior — Ingennova S.A.S.',
     image: 'assets/images/proyecto-2.svg',
-    imageAlt: 'Vista previa de la tienda minimalista Casa Norde',
+    imageAlt: 'Vista representativa de la experiencia en Ingennova S.A.S.',
     description:
-      'Concepto de tienda en línea de estilo escandinavo diseñado para destacar la fotografía del producto, agilizar el filtrado por categorías y ofrecer una compra clara y sin fricción.',
+      'Rol técnico enfocado en integración eléctrica, manufactura aditiva y ensamble electrónico.',
     features: [
-      'Catálogo filtrable en tiempo real con transiciones suaves',
-      'Tarjetas de producto equilibradas con tipografía editorial',
-      'Carrito de compras persistente usando LocalStorage',
-      'Experiencia táctil cuidada en pantallas pequeñas',
+      'Cableado eléctrico',
+      'Impresión en 3D',
+      'Soldadura PCB (SMD)',
     ],
-    tags: ['Diseño UI', 'CSS3', 'JavaScript', 'LocalStorage'],
-    demoUrl: '#proyectos',
-    codeUrl: 'https://github.com',
+    tags: ['Cableado', 'Impresión 3D', 'PCB (SMD)'],
+    demoUrl: 'https://www.linkedin.com/in/cifuentesramirez',
+    codeUrl: 'mailto:trabajo.juancifuentes@gmail.com',
   },
-  'flujo-diario': {
-    category: 'Web App',
-    title: 'Flujo Diario',
+  highlights: {
+    category: 'Diciembre 2022 – Julio 2023',
+    title: 'Diseño Mecánico (Prácticas) — HighLights',
     image: 'assets/images/proyecto-3.svg',
-    imageAlt: 'Vista previa del gestor de tareas Flujo Diario',
+    imageAlt: 'Vista representativa de la experiencia en HighLights',
     description:
-      'Herramienta de productividad visual pensada para planificar sprints personales y proyectos semanales mediante columnas de estado, etiquetas de prioridad y microinteracciones fluidas.',
+      'Prácticas profesionales orientadas al diseño mecánico, fabricación digital y organización de información.',
     features: [
-      'Tablero organizado en Pendiente, En progreso y Completado',
-      'Indicadores visuales de prioridad y progreso de subtareas',
-      'Persistencia local para retomar el trabajo sin crear cuenta',
-      'Interfaz limpia que reduce la fatiga visual en largas sesiones',
+      'Generación de planos mecánicos',
+      'Corte láser y modelado 3D (print)',
+      'Manejo de bases de datos',
     ],
-    tags: ['JavaScript', 'CSS3', 'Accesibilidad', 'Responsive'],
-    demoUrl: '#proyectos',
-    codeUrl: 'https://github.com',
+    tags: ['Planos CAD', 'Corte Láser', 'Modelado 3D', 'Bases de Datos'],
+    demoUrl: 'https://www.linkedin.com/in/cifuentesramirez',
+    codeUrl: 'mailto:trabajo.juancifuentes@gmail.com',
   },
-  'brisa-clima': {
-    category: 'Interfaz',
-    title: 'Brisa Clima',
+  aquaprimavera: {
+    category: 'Enero 2021 – Septiembre 2022',
+    title: 'Técnico en Mantenimiento — Aquaprimavera Ltda.',
     image: 'assets/images/proyecto-4.svg',
-    imageAlt: 'Vista previa de la interfaz editorial Brisa Clima',
+    imageAlt: 'Vista representativa de la experiencia en Aquaprimavera Ltda.',
     description:
-      'Exploración de interfaz meteorológica inspirada en sistemas operativos modernos, con gráficos vectoriales nítidos, pronóstico por horas y lectura inmediata de condiciones actuales.',
+      'Soporte técnico en diagnóstico, calibración y conservación operativa de equipos.',
     features: [
-      'Iconografía SVG personalizada de alta definición en cualquier densidad',
-      'Tarjetas translúcidas con jerarquía de datos clara y escaneable',
-      'Adaptación automática entre tema oscuro y tema claro',
-      'Animaciones sutiles respetando prefers-reduced-motion',
+      'Reparación y corrección de fallas',
+      'Mantenimiento preventivo',
+      'Calibración y revisión de equipos',
     ],
-    tags: ['UI System', 'Animaciones', 'SVG', 'HTML5'],
-    demoUrl: '#proyectos',
-    codeUrl: 'https://github.com',
+    tags: ['Reparación', 'Preventivo', 'Calibración'],
+    demoUrl: 'https://www.linkedin.com/in/cifuentesramirez',
+    codeUrl: 'mailto:trabajo.juancifuentes@gmail.com',
   },
 };
 
@@ -527,7 +523,7 @@ function initContactForm() {
     }
 
     const senderName = fields.name.input.value.trim();
-    statusEl.textContent = `¡Gracias, ${senderName}! Tu mensaje ha sido validado correctamente. Para envíos reales en GitHub Pages, conecta este formulario a Formspree o tu correo directo.`;
+    statusEl.textContent = `¡Gracias, ${senderName}! Tu mensaje ha sido validado correctamente. Para contacto directo puedes escribir a trabajo.juancifuentes@gmail.com.`;
     statusEl.hidden = false;
     form.reset();
     showToast('Mensaje listo y validado');
