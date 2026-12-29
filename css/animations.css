@@ -56,6 +56,16 @@
   animation: modalEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Animación continua suave del cabezal láser / plasma CNC */
+.cad-laser-head,
+.cad-cut-path {
+  animation: cncOrbit 10s linear infinite;
+}
+
+.cad-spark {
+  animation: sparkPulse 1.6s ease-in-out infinite;
+}
+
 @keyframes floatSlow {
   0%, 100% {
     transform: translateY(0);
@@ -111,6 +121,24 @@
   }
 }
 
+@keyframes cncOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sparkPulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 /* Respeta la preferencia del sistema de reducir movimiento */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -129,7 +157,10 @@
   .status-dot,
   .scroll-cue__wheel,
   .project-card.is-entering,
-  .project-modal[open] .modal-card {
+  .project-modal[open] .modal-card,
+  .cad-laser-head,
+  .cad-cut-path,
+  .cad-spark {
     animation: none;
   }
 

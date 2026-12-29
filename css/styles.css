@@ -681,6 +681,64 @@ ul {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+/* Vista CAD 3D & Corte CNC dentro de la misma tarjeta Hero */
+.cad-card__header {
+  justify-content: flex-start;
+  gap: 10px;
+  padding-right: 96px;
+}
+
+.cad-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cad-status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.18);
+}
+
+.cad-card__title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #e2e8f0;
+}
+
+.cad-card__tag {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(56, 189, 248, 0.1);
+  color: #bae6fd;
+  font-size: 0.7rem;
+}
+
+.cad-viewport {
+  background: #0b1120;
+  line-height: 0;
+}
+
+.cad-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cad-laser-head,
+.cad-cut-path {
+  transform-box: view-box;
+  transform-origin: 200px 140px;
+}
+
+.cad-card__footer {
+  justify-content: flex-end;
+}
+
 .chip {
   padding: 5px 11px;
   border-radius: var(--radius-pill);
@@ -709,8 +767,8 @@ ul {
 }
 
 .floating-badge--top {
-  top: -18px;
-  right: -8px;
+  top: -20px;
+  right: -12px;
   flex-direction: column;
   align-items: center;
   gap: 0;
@@ -718,8 +776,8 @@ ul {
 }
 
 .floating-badge--bottom {
-  bottom: -20px;
-  left: -14px;
+  bottom: -24px;
+  left: -18px;
 }
 
 .floating-badge__icon {
@@ -1640,6 +1698,14 @@ a.contact-card__value:hover {
   .floating-badge--top {
     flex-direction: row;
     justify-content: space-between;
+  }
+
+  .cad-card__header {
+    padding-right: 18px;
+  }
+
+  .cad-card__footer {
+    justify-content: flex-start;
   }
 
   .contact-card {
